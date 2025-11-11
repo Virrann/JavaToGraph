@@ -5,6 +5,7 @@ import com.github.javaparser.ast.CompilationUnit;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
+import java.nio.file.Files;
 
 import java.util.Iterator;
 import java.util.ArrayList;
@@ -16,10 +17,10 @@ public class ParserTest {
 
     @Test
     void testParseFile() throws Exception {
-        
+
         Path path = Path.of("src/test/examples/helloworld.java").toAbsolutePath();
 
-        assertTrue(java.nio.file.Files.exists(path), "file not finded: " + path);
+        assertTrue(Files.exists(path), "file not finded: " + path);
 
         CompilationUnit cu = Parser.parseFile(path);
 
