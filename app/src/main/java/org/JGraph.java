@@ -5,27 +5,32 @@
 package org;
 
 import org.parser.Parser;
-import com.github.javaparser.ast.CompilationUnit;
-import com.github.javaparser.ast.ImportDeclaration;
 
 import java.nio.file.Path;
 
 import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 
 public class JGraph {
 
     public static void main(String[] args) {
         try {
             Path path = Path.of("src/test/examples/exp1/Exp1_1.java").toAbsolutePath();
-            Iterator<String> imports = Parser.getImports(path);
+            Iterator<Map.Entry<String, Set<String>>> calls = Parser.getUsedParameters(path);
 
-            System.out.println("Imports encontrados:");
-            while (imports.hasNext()) {
-                System.out.println("|-- " + imports.next());
+            while (calls.hasNext()){
+                Map.Entry<String, Set<String>> entry = calls.next();
+                String key = entry.getKey();
+                Set<String> values = entry.getValue();
+
+                for (String value : values){
+                    System.out.println(key + "." + value);
+                }
             }
 
         } catch (Exception e) {
-            System.err.println("Erro ao parsear: " + e.getMessage());
+            System.err.println("Erro" + e.getMessage());
             e.printStackTrace();
         }
     }
