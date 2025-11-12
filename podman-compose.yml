@@ -1,0 +1,17 @@
+services:
+  neo4j:
+    image: neo4j:5.25
+    container_name: neo4j
+    ports:
+      - "7474:7474"   # Interface web
+      - "7687:7687"   # Bolt (protocolo usado pelo driver Java)
+    environment:
+      - NEO4J_AUTH=neo4j/test123
+      - NEO4J_dbms_memory_pagecache_size=512M
+      - NEO4J_dbms_memory_heap_initial__size=512M
+      - NEO4J_dbms_memory_heap_max__size=1G
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - ./data:/data
+      - ./logs:/logs
+      - ./plugins:/plugins

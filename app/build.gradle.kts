@@ -27,6 +27,8 @@ dependencies {
 
     // (Opcional) Biblioteca de utilitários
     implementation("com.google.guava:guava:33.0.0-jre")
+
+    implementation("org.neo4j.driver:neo4j-java-driver:5.25.0")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
